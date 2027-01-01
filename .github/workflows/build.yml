@@ -48,3 +48,11 @@ jobs:
           ${{github.event.repository.name}}-${{github.ref_name}}-hle.bps
         clear_attachments: false
         prerelease: true
+            - name: Upload ROM and patches
+      uses: actions/upload-artifact@v4
+      with:
+        name: backstage-build
+        path: |
+          build/**/*.z64
+          *.bps
+          
